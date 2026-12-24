@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/catalog.html", "destination": "/#shop", "permanent": false }
+  ]
+}

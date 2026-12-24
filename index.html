@@ -319,6 +319,9 @@ footer{padding-bottom:104px}.legal{font-size:13px;color:#bbb}.legal a{color:#fff
 .specs[data-fin] .swatches button[aria-pressed=true] i{box-shadow:0 0 0 2.5px currentColor}
 @media (max-width:820px){.spec .swatches{padding:0;border:0}}
 @media (prefers-reduced-motion:reduce){.specs,.specs *,.specs::before{transition:none!important}}
+.dclr{display:flex;justify-content:flex-end;padding:0 24px}
+.dclr button{min-height:44px;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.dclr button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -500,7 +503,7 @@ footer{padding-bottom:104px}.legal{font-size:13px;color:#bbb}.legal a{color:#fff
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <header><h3 id="dTitle">Your list</h3><button class="small" id="closeD">Close</button></header>
-  <ul id="dList"></ul>
+  <div class="dclr"><button type="button" id="dClear" hidden></button></div><ul id="dList"></ul>
   <div class="foot"><a class="send" id="send" href="#" target="_blank" rel="noopener">Send list on WhatsApp</a><p class="hint">We reply with prices and delivery times.</p></div>
 </div>
 
@@ -543,7 +546,10 @@ function render(){
   $('#grid').innerHTML=r.length?r.map(p=>`<li class="card"><div class="ph"><img src="${p.img}" alt="${T(p.t)}" loading="lazy" width="800" height="600"><span class="tag">${T(SIZE[p.s])}</span><button class="heart" data-i="${p.i}" aria-pressed="${st.list.has(p.i)}" aria-label="${T('Add {name} to list').replace('{name}',T(p.t))}"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></button></div><h4>${T(p.t)}</h4><div class="sub">${TS(p.sub)}</div><a class="ask" href="${wa('Hello Abu Malak, I would like a price for: '+p.t)}" target="_blank" rel="noopener">${T('Ask for price')}</a></li>`).join(''):`<li class="empty">${T('No products match these filters. Clear a filter to see more.')}</li>`;
   sync();
 }
-function saveList(){try{localStorage.setItem('am-list',JSON.stringify([...st.list].map(i=>P[i].k)))}catch(e){};$('#count').textContent=st.list.size;
+const CLR={"en":["Clear list","Undo"],"am":["ዝርዝሩን አጽዳ","መልስ"],"om":["Tarree haqi","Deebisi"],"ti":["ዝርዝር ኣጽርይ","መልስ"],"so":["Nadiifi liiska","Soo celi"],"aa":["Inki kal","Gacsa"],"zh":["清空清单","撤销"],"fr":["Vider la liste","Annuler"],"de":["Liste leeren","Rückgängig"],"es":["Vaciar la lista","Deshacer"]};let gone=null;
+function clearText(){const b=$('#dClear');if(st.list.size)gone=null;b.hidden=!st.list.size&&!gone;b.textContent=CLR[LANG][gone?1:0]}
+$('#dClear').addEventListener('click',()=>{if(gone){gone.forEach(i=>st.list.add(i));gone=null}else{gone=[...st.list];st.list.clear()}saveList();render()});
+function saveList(){clearText();try{localStorage.setItem('am-list',JSON.stringify([...st.list].map(i=>P[i].k)))}catch(e){};$('#count').textContent=st.list.size;
   const items=[...st.list].map(i=>P[i]);
   $('#dList').innerHTML=items.length?items.map(p=>`<li><img src="${p.img}" alt=""><div><div style="font-weight:500">${T(p.t)}</div><div class="sub" style="font-size:12px;color:#6b6b6b">${T(SIZE[p.s])}</div></div><button data-rm="${p.i}">${T('Remove')}</button></li>`).join(''):`<li style="display:block;border:0;color:#6b6b6b;padding:40px 0">${T('Your list is empty. Tap the heart on a product to add it.')}</li>`;
   $('#send').href=wa('Hello Abu Malak, I would like a price for:\n'+items.map(p=>'- '+p.t).join('\n'));
@@ -578,7 +584,7 @@ qf.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEnt
     location.href='mailto:sales@abumalak.com?subject='+encodeURIComponent('Quote request: '+d.service+', from '+d.name)+'&body='+encodeURIComponent(body);
     qn.textContent=T('We could not send it from the website, so your email app is opening instead.')}
   qb.disabled=false});
-const ORIG=new WeakMap(),SKIP='script,style,#grid,#dList,#rail,#fUse,#fSize,#shopTitle,#lang,#chat,#chatBtn,#gbox,.hero h1,.mark,.flogo';
+const ORIG=new WeakMap(),SKIP='script,style,#grid,#dList,#rail,#fUse,#fSize,#shopTitle,#lang,#chat,#chatBtn,#gbox,#dClear,.hero h1,.mark,.flogo';
 function staticText(){
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest(SKIP)?1:2});let n;
   while(n=w.nextNode()){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n),k=o.trim();n.nodeValue=o.replace(k,()=>T(k))}

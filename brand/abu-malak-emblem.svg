@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 10 520 590" width="520" height="590">
+  <title>Abu Malak emblem</title>
+  <defs><linearGradient id="am-silver" x1="0" y1="0" x2="0.35" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d9dce1"/><stop offset=".5" stop-color="#8e939b"/>
+  <stop offset=".53" stop-color="#bcc0c7"/><stop offset=".78" stop-color="#f0f2f4"/><stop offset="1" stop-color="#979ca5"/>
+</linearGradient>
+<linearGradient id="am-silver-d" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fbfcfd"/><stop offset=".35" stop-color="#c9cdd3"/><stop offset=".5" stop-color="#868b94"/>
+  <stop offset=".56" stop-color="#d4d7dc"/><stop offset=".8" stop-color="#f4f5f7"/><stop offset="1" stop-color="#8f949c"/>
+</linearGradient>
+<linearGradient id="am-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4762"/><stop offset=".55" stop-color="#141c30"/><stop offset="1" stop-color="#2b3650"/></linearGradient>
+<linearGradient id="am-gold" x1="0" y1="0" x2="0.3" y2="1">
+  <stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#f4c95d"/><stop offset=".55" stop-color="#bf892d"/>
+  <stop offset=".6" stop-color="#e3ad48"/><stop offset=".82" stop-color="#ffe08a"/><stop offset="1" stop-color="#a6721e"/>
+</linearGradient>
+</defs>
+  <g id="emblem">
+  <path d="M469.6,85.6 L300,28 L88,100 L88,320 C88,440 190,520 300,575 C410,520 512,440 512,320 L512,152" fill="none" stroke="#232a36" stroke-width="32" stroke-linejoin="miter"/>
+  <path d="M469.6,85.6 L300,28 L88,100 L88,320 C88,440 190,520 300,575 C410,520 512,440 512,320 L512,152" fill="none" stroke="url(#am-silver-d)" stroke-width="22" stroke-linejoin="miter"/>
+  <path d="M469.6,85.6 L300,28 L88,100 L88,320 C88,440 190,520 300,575 C410,520 512,440 512,320 L512,152" fill="none" stroke="url(#am-gold)" stroke-width="7" transform="translate(300 300) scale(.86) translate(-300 -300)"/>
+  <path d="M266.9,166.4 L274.5,164.6 L278.8,139.5 L321.2,139.5 L325.5,164.6 L333.1,166.4 L340.6,168.6 L356.9,149.1 L393.6,170.2 L384.8,194.1 L390.5,199.5 L395.9,205.2 L419.8,196.4 L440.9,233.1 L421.4,249.4 L423.6,256.9 L425.4,264.5 L450.5,268.8 L450.5,311.2 L425.4,315.5 L423.6,323.1 L421.4,330.6 L440.9,346.9 L419.8,383.6 L395.9,374.8 L390.5,380.5 L384.8,385.9 L393.6,409.8 L356.9,430.9 L340.6,411.4 L333.1,413.6 L325.5,415.4 L321.2,440.5 L278.8,440.5 L274.5,415.4 L266.9,413.6 L259.4,411.4 L243.1,430.9 L206.4,409.8 L215.2,385.9 L209.5,380.5 L204.1,374.8 L180.2,383.6 L159.1,346.9 L178.6,330.6 L176.4,323.1 L174.6,315.5 L149.5,311.2 L149.5,268.8 L174.6,264.5 L176.4,256.9 L178.6,249.4 L159.1,233.1 L180.2,196.4 L204.1,205.2 L209.5,199.5 L215.2,194.1 L206.4,170.2 L243.1,149.1 L259.4,168.6 Z M300,186 A104,104 0 1,0 300.01,186 Z" fill="url(#am-silver-d)" fill-rule="evenodd" stroke="#232a36" stroke-width="3"/>
+  <circle cx="300" cy="290" r="97" fill="none" stroke="url(#am-gold)" stroke-width="9"/>
+  <path d="M318,470 L330,195 L378,195 L424,348 L470,195 L534,162 L530,470 L482,470 L482,300 L440,420 L408,420 L366,300 L366,470 Z" fill="url(#am-silver-d)" stroke="#1d2430" stroke-width="5" stroke-linejoin="miter"/>
+  <path d="M70,470 L180,175 L238,175 L348,470 L296,470 L209,232 L122,470 Z" fill="url(#am-silver)" stroke="#1d2430" stroke-width="5" stroke-linejoin="miter"/>
+  <path d="M86,448 C172,454 272,420 313,302 L292,293 C256,394 176,430 94,428 Z M277.5,287.4 L321,238 L326.5,304.6 Z" fill="url(#am-gold)" stroke="#1d2430" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M35.55 50.10L35.55 50.10Q48 54.45 64.95 54.98Q81.90 55.50 103.20 51.90L103.20 51.90Q109.95 50.55 110.10 52.35L110.10 52.35Q110.40 54.90 106.20 57.15L106.20 57.15L86.70 68.70Q84.15 70.20 80.47 71.10Q76.80 72 72 72.30L72 72.30Q62.25 72.90 54.30 72.52Q46.35 72.15 40.05 70.65L40.05 70.65Q3.30 61.35 9.45 17.25L9.45 17.25Q12.60-5.40 26.55-23.10L26.55-23.10Q10.50-30.30 11.40-37.35L11.40-37.35Q13.95-58.35 30.15-69.30L30.15-69.30Q36.15-73.35 43.95-68.70L43.95-68.70Q49.50-65.40 52.35-61.35L52.35-61.35Q53.40-59.70 52.95-58.35L52.95-58.35Q52.50-57 48.75-57.90L48.75-57.90Q32.40-61.20 18.75-45.60L18.75-45.60Q29.70-36.75 42.90-37.65L42.90-37.65Q44.70-37.95 48.90-40.50L48.90-40.50Q55.35-44.70 59.70-47.48Q64.05-50.25 66.45-51.60L66.45-51.60Q73.50-55.65 72.15-50.10L72.15-50.10L67.50-38.70Q66.60-36.60 64.65-35.55L64.65-35.55Q53.70-30.60 38.40-19.50L38.40-19.50Q17.40-4.50 15.15 19.20L15.15 19.20Q12.90 42.15 35.55 50.10Z" fill="url(#am-gold)" transform="translate(476 118) scale(.55)"/>
+</g>
+
+</svg>

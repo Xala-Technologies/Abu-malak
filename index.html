@@ -300,11 +300,13 @@ tailwind.config={theme:{extend:{colors:{wine:'#2B090F',wine2:'#451019',steel:'#D
     </div>
     <form id="quote" class="space-y-4 rounded-3xl bg-white p-7">
       <label class="block font-medium">Name<input name="name" required autocomplete="name" class="mt-1 w-full rounded-lg border border-ink/40 px-4 py-3"></label>
+      <label class="block font-medium">Email<input name="email" type="email" autocomplete="email" class="mt-1 w-full rounded-lg border border-ink/40 px-4 py-3"></label>
       <label class="block font-medium">Phone<input name="phone" type="tel" autocomplete="tel" class="mt-1 w-full rounded-lg border border-ink/40 px-4 py-3"></label>
+      <label aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="block font-medium">Service<select name="service" class="mt-1 w-full rounded-lg border border-ink/40 bg-white px-4 py-3"><option>Import and export</option><option>Construction</option><option>Medical equipment</option><option>Stainless steel</option><option>Something else</option></select></label>
       <label class="block font-medium">What do you need?<textarea name="message" required rows="4" class="mt-1 w-full rounded-lg border border-ink/40 px-4 py-3"></textarea></label>
-      <button class="w-full rounded-full bg-wine px-6 py-3.5 font-semibold text-white hover:bg-wine2">Continue in email</button>
-      <p id="note" role="status" class="text-sm text-ink/70">This opens your email app with the message ready to send.</p>
+      <button id="quoteBtn" class="w-full rounded-full bg-wine px-6 py-3.5 font-semibold text-white hover:bg-wine2 disabled:opacity-60">Send request</button>
+      <p id="note" role="status" class="text-sm text-ink/70">Give an email address or a phone number so we can reply.</p>
     </form>
   </div>
 </section>
@@ -351,9 +353,19 @@ tailwind.config={theme:{extend:{colors:{wine:'#2B090F',wine2:'#451019',steel:'#D
   cfg.addEventListener('input',sync); sync();
   cfg.addEventListener('submit',e=>{e.preventDefault();quote.service.value='Stainless steel';
     quote.message.value='Please quote: '+sinkText()+'.';document.getElementById('contact').scrollIntoView();quote.name.focus({preventScroll:true});});
-  quote.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(quote);
-    location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Quote request: '+f.get('service'))}&body=${encodeURIComponent(f.get('message')+'\n\nName: '+f.get('name')+'\nPhone: '+(f.get('phone')||'not given'))}`;
-    document.getElementById('note').textContent=T('Your email app should now be open. If not, write to')+' '+EMAIL+'.';});
+  quote.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(quote),note=document.getElementById('note'),btn=document.getElementById('quoteBtn');
+    const data=Object.fromEntries(f.entries());
+    if(!data.email.trim()&&!data.phone.trim()){note.textContent=T('Please give an email address or a phone number.');quote.email.focus();return;}
+    const mail=()=>{location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Quote request: '+data.service)}&body=${encodeURIComponent(data.message+'\n\nName: '+data.name+'\nEmail: '+(data.email||'not given')+'\nPhone: '+(data.phone||'not given'))}`;
+      note.textContent=T('We could not send it from the website, so your email app is opening instead. If not, write to')+' '+EMAIL+'.';};
+    btn.disabled=true;note.textContent=T('Sending…');
+    try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){quote.reset();note.textContent=T('Thank you. Your message has been sent, and we will contact you soon.');}
+      else if(r.status===400&&j.error){note.textContent=T(j.error);}
+      else mail();
+    }catch(err){mail();}
+    finally{btn.disabled=false;}});
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.open);d.showModal();d.scrollTop=0}));
   document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
   // EDIT: product lists per category. Photos are in the images folder; their credits are in PHOTOS.

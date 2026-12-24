@@ -366,7 +366,7 @@ tailwind.config={theme:{extend:{colors:{wine:'#2B090F',wine2:'#451019',steel:'#D
     industry:{t:'Tanks and industry',items:['Water tanks','Pipes and tubes','Fittings','Frames and enclosures','Assemblies to drawing','Special-purpose fabrication']}};
   const cat=document.getElementById('d-cat'), el=(t,c,x)=>Object.assign(document.createElement(t),{className:c||'',textContent:x||''});
   document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.cat, c=CATS[k];
+    const k=b.dataset.cat, c=CATS[k];cat.dataset.k=k;
     document.getElementById('t-cat').textContent=T(c.t);
     document.getElementById('cat-photo').replaceChildren(...PHOTOS[k].map((p,i)=>{
       const f=el('figure',i===0&&PHOTOS[k].length%2?'sm:col-span-2':''), img=el('img','h-56 w-full rounded-2xl object-cover md:h-64');
@@ -376,6 +376,14 @@ tailwind.config={theme:{extend:{colors:{wine:'#2B090F',wine2:'#451019',steel:'#D
     document.getElementById('cat-list').replaceChildren(...c.items.map(x=>el('li','',T(x))));
     cat.showModal();cat.scrollTop=0;}));
   cat.addEventListener('click',e=>{if(e.target===cat)cat.close()});
+  // EDIT: WhatsApp messages. Always English, whatever language the visitor picked.
+  const WA_TOPIC={'d-trade':'Import and export','d-build':'Construction','d-med':'Medical equipment and supplies','d-steel':'Stainless steel products',
+    spoons:'Spoons, forks and tableware',kitchens:'Kitchens',hospitals:'Hospitals',hotels:'Hotels',airports:'Airports',industry:'Tanks and industry'};
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.addEventListener('click',()=>{
+    const d=a.closest('dialog'), key=d?(d.id==='d-cat'?cat.dataset.k:d.id):null, topic=WA_TOPIC[key];
+    const msg=topic?`Hello Abu Malak, I found you on your website. My enquiry is about: ${topic}.\n\n`
+                   :'Hello Abu Malak, I found you on your website and I have a question.\n\n';
+    a.href='https://wa.me/251930078585?text='+encodeURIComponent(msg);}));
   if(location.hash==='#placeholders')document.documentElement.classList.add('show-placeholders');
   addEventListener('DOMContentLoaded',()=>window.lucide&&lucide.createIcons());
 </script>
